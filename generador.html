@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Generador de invitaciones · Juli Tello</title>
+<style>
+:root{--pur:#4b1f7a;--gold:#d9a441;--gold2:#f6d77a;--cream:#fff3e4}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,serif;background:linear-gradient(165deg,#2c0f50,#5a2a92 50%,#2c0f50);color:var(--cream);min-height:100vh;padding:24px 16px 60px}
+.w{max-width:760px;margin:0 auto}
+h1{font-size:28px;margin:0 0 4px;color:var(--gold2)}
+p.s{margin:0 0 22px;color:#d9bdf5}
+.card{background:#fff6ea;color:var(--pur);border-radius:18px;padding:20px;margin-bottom:18px;border:3px solid var(--gold)}
+label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:bold;margin:0 0 6px}
+input,textarea{width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--gold);font:inherit;font-size:16px;color:var(--pur);background:#fff}
+textarea{min-height:130px;resize:vertical}
+.row{display:grid;gap:12px;grid-template-columns:1fr 110px}
+button{cursor:pointer;border:0;border-radius:999px;padding:12px 20px;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;font-size:12px;background:linear-gradient(135deg,#a8741a,#f6d77a,#d9a441);color:#3a1360}
+button.p{background:var(--pur);color:var(--cream)}
+.hint{font-size:14px;color:#6b34a8;margin:8px 0 0}
+.out{display:grid;gap:12px;margin-top:14px}
+.it{background:#fff;border:2px solid #e9d3b0;border-radius:14px;padding:12px}
+.it b{display:block;font-size:17px}
+.it small{color:#6b34a8}
+.it input{font-size:13px;margin:8px 0}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--gold2);color:#3a1360;padding:10px 20px;border-radius:999px;font-weight:bold;display:none}
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>Generador de invitaciones</h1>
+  <p class="s">Creá el link personal de cada invitado: lleva su nombre y la cantidad de personas.</p>
+
+  <div class="card">
+    <label for="base">1) Dirección de la invitación (se guarda en este navegador)</label>
+    <input id="base" placeholder="https://tu-sitio.vercel.app">
+    <p class="hint">Es la dirección donde publicaste la invitación, sin nada al final.</p>
+  </div>
+
+  <div class="card">
+    <label for="uno">2) Un invitado</label>
+    <div class="row"><input id="uno" placeholder="Ej: Familia Pérez  /  Juan y María  /  Lucía"><input id="cant" type="number" min="1" max="99" value="1" aria-label="Cantidad de personas"></div>
+    <p class="hint">El segundo campo es la cantidad de personas incluidas.</p>
+    <div style="margin-top:12px"><button id="b1" type="button">Crear link</button></div>
+  </div>
+
+  <div class="card">
+    <label for="lista">… o varios a la vez (uno por línea: nombre, cantidad)</label>
+    <textarea id="lista" placeholder="Familia Pérez, 4&#10;Juan y María, 2&#10;Lucía, 1"></textarea>
+    <div style="margin-top:12px"><button id="bn" type="button">Crear links</button></div>
+  </div>
+
+  <div class="card" id="res" hidden>
+    <label>Links creados</label>
+    <div class="out" id="out"></div>
+    <div style="margin-top:14px"><button class="p" id="all" type="button">Copiar todos (nombre + link)</button></div>
+  </div>
+</div>
+<div id="toast"></div>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var base=$('#base'),items=[];
+  try{base.value=localStorage.getItem('juli_base')||''}catch(e){}
+  base.addEventListener('input',function(){try{localStorage.setItem('juli_base',base.value.trim())}catch(e){};render()});
+  function enc(name,n){var t=name+'|'+n;return btoa(unescape(encodeURIComponent(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+  function link(it){var b=base.value.trim().replace(/\/+$/,'');if(!b)return '';return b+'/?i='+enc(it.name,it.n)}
+  function toast(t){var e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(function(){e.style.display='none'},1800)}
+  function copy(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast('Copiado')},function(){prompt('Copiá el link:',t)})}else prompt('Copiá el link:',t)}
+  function add(name,n){name=name.trim();n=Math.min(99,Math.max(1,parseInt(n,10)||1));if(name)items.push({name:name,n:n})}
+  function render(){
+    var out=$('#out');out.innerHTML='';$('#res').hidden=!items.length;
+    items.forEach(function(it,i){
+      var u=link(it),d=document.createElement('div');d.className='it';
+      d.innerHTML='<b></b><small></small><input readonly><div class="btns"><button type="button" data-a="c">Copiar link</button><button class="p" type="button" data-a="w">Enviar por WhatsApp</button><button class="p" type="button" data-a="x">Quitar</button></div>';
+      d.querySelector('b').textContent=it.name;
+      d.querySelector('small').textContent='Válida para '+(it.n===1?'1 persona':it.n+' personas');
+      d.querySelector('input').value=u||'(completá la dirección del paso 1)';
+      d.addEventListener('click',function(e){var a=e.target.getAttribute&&e.target.getAttribute('data-a');if(!a)return;
+        if(a==='x'){items.splice(i,1);render();return}
+        if(!u){toast('Completá primero la dirección del paso 1');return}
+        if(a==='c')copy(u);
+        if(a==='w')window.open('https://wa.me/?text='+encodeURIComponent('¡Hola '+it.name+'! Te invito a mis 15 años. Acá está tu invitación: '+u),'_blank','noopener')});
+      out.appendChild(d)})
+  }
+  $('#b1').addEventListener('click',function(){add($('#uno').value,$('#cant').value);$('#uno').value='';$('#cant').value=1;render()});
+  $('#bn').addEventListener('click',function(){$('#lista').value.split('\n').forEach(function(l){var k=l.lastIndexOf(',');if(k<0){add(l,1)}else add(l.slice(0,k),l.slice(k+1))});$('#lista').value='';render()});
+  $('#all').addEventListener('click',function(){var t=items.map(function(it){return it.name+' ('+(it.n===1?'1 persona':it.n+' personas')+'): '+link(it)}).join('\n');copy(t)});
+})();
+</script>
+</body>
+</html>

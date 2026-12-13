@@ -1,0 +1,51 @@
+INVITACION XV - JULI TELLO  (proyecto estático HTML + CSS + JS)
+================================================================
+
+DESPLEGAR (Netlify o Vercel)
+  1. Descomprimí el zip: queda la carpeta "invitacion-juli".
+  2. Subí la carpeta ENTERA (con index.html a la altura principal) a Netlify Drop (app.netlify.com/drop)
+     o a Vercel. Framework "Other", sin comando de build.
+  3. El link de la invitación es la dirección raíz del sitio (ej: https://juli15.netlify.app).
+
+ESTRUCTURA
+  index.html         Invitación completa
+  css/styles.css     Estilos (colores lila y dorado)
+  js/script.js       Sobre, cuenta regresiva, calendario, mapa y confirmación por WhatsApp
+  assets/fonts/      Tipografía de los títulos (Princess Sofia)
+  assets/audio/      Música de fondo (musica.mp3; para cambiarla, reemplazá el archivo con el mismo nombre)
+  generador.html     Crea los links personalizados de cada invitado
+
+QUÉ CAMBIAR Y DÓNDE
+  - WhatsApp, lugar (para Maps) y fecha de la cuenta regresiva: js/script.js, arriba de todo.
+  - Textos (poema, lugar, dress code): index.html.
+  - Colores: css/styles.css, variables al principio (:root).
+
+NOTAS
+  - Las tipografías Cinzel y Cormorant Garamond se cargan desde Google Fonts (necesita internet).
+  - La página tiene "noindex": no aparece en Google.
+
+INVITACIONES PERSONALIZADAS (nombre + cantidad de personas)
+  Cada invitado recibe su propio link, que muestra su nombre y "Válida para N personas".
+  El nombre y la cantidad aparecen en la carta del sobre y dentro de la sección de confirmación, y el mensaje de WhatsApp se arma solo con esos datos (ya no se escribe el nombre).
+  El mensaje de WhatsApp que llega a Juli incluye el nombre y la cantidad de personas.
+
+  CÓMO CREAR LOS LINKS (lo más fácil):
+    1. Abrí "generador.html" (doble clic en tu compu, o publicado en tu sitio como /generador.html).
+    2. Pegá la dirección donde publicaste la invitación (ej: https://juli15.vercel.app). Se guarda solo.
+    3. Escribí el nombre y la cantidad, o pegá una lista (una línea por invitado):
+          Familia Pérez, 4
+          Juan y María, 2
+          Lucía, 1
+    4. Tocá "Copiar link" o "Enviar por WhatsApp" en cada uno.
+  Para CAMBIAR un invitado: creá un link nuevo con los datos corregidos y mandalo de nuevo.
+  No hace falta volver a subir nada al sitio cuando agregás o cambiás invitados.
+
+  También se puede escribir a mano:  https://TU-SITIO/?n=Familia%20Perez&p=4
+  Si abren la invitación sin datos de invitado, se muestra normal y en la confirmación piden escribir el nombre.
+  Aviso: los datos viajan en el link, así que quien lo reciba podría modificarlo.
+  Por eso Juli recibe el nombre y la cantidad en el mensaje de confirmación y los puede verificar contra su lista.
+
+  generador.html no contiene datos de nadie; podés borrarlo del sitio publicado si no querés que esté online.
+
+OTROS DATOS DEFINITIVOS
+  Fecha: sábado 9 de enero de 2027, 22:00 hs.  Alias de regalos: juulitello.mp  (js/script.js, arriba de todo)
