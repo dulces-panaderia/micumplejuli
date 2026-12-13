@@ -6,89 +6,130 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Generador de invitaciones · Juli Tello</title>
 <style>
-:root{--pur:#4b1f7a;--gold:#d9a441;--gold2:#f6d77a;--cream:#fff3e4}
+:root{--pur:#4b1f7a;--pur2:#6b34a8;--gold:#d9a441;--gold2:#f6d77a;--cream:#fff3e4;--green:#1f9d55}
 *{box-sizing:border-box}
-body{margin:0;font-family:Georgia,serif;background:linear-gradient(165deg,#2c0f50,#5a2a92 50%,#2c0f50);color:var(--cream);min-height:100vh;padding:24px 16px 60px}
-.w{max-width:760px;margin:0 auto}
-h1{font-size:28px;margin:0 0 4px;color:var(--gold2)}
-p.s{margin:0 0 22px;color:#d9bdf5}
-.card{background:#fff6ea;color:var(--pur);border-radius:18px;padding:20px;margin-bottom:18px;border:3px solid var(--gold)}
-label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:bold;margin:0 0 6px}
-input,textarea{width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--gold);font:inherit;font-size:16px;color:var(--pur);background:#fff}
-textarea{min-height:130px;resize:vertical}
-.row{display:grid;gap:12px;grid-template-columns:1fr 110px}
-button{cursor:pointer;border:0;border-radius:999px;padding:12px 20px;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;font-size:12px;background:linear-gradient(135deg,#a8741a,#f6d77a,#d9a441);color:#3a1360}
-button.p{background:var(--pur);color:var(--cream)}
-.hint{font-size:14px;color:#6b34a8;margin:8px 0 0}
-.out{display:grid;gap:12px;margin-top:14px}
-.it{background:#fff;border:2px solid #e9d3b0;border-radius:14px;padding:12px}
-.it b{display:block;font-size:17px}
-.it small{color:#6b34a8}
-.it input{font-size:13px;margin:8px 0}
-.btns{display:flex;gap:8px;flex-wrap:wrap}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--gold2);color:#3a1360;padding:10px 20px;border-radius:999px;font-weight:bold;display:none}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(165deg,#2c0f50,#5a2a92 55%,#2c0f50) fixed;color:var(--cream);min-height:100vh;padding:20px 14px 90px}
+.w{max-width:640px;margin:0 auto}
+h1{font-size:26px;margin:4px 0 6px;color:var(--gold2);line-height:1.2}
+.s{margin:0 0 16px;color:#e2c4fa;font-size:16px;line-height:1.45}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#ffffff14;border:1px solid #ffffff2a;border-radius:14px;padding:10px 14px;margin-bottom:16px;font-size:14px;color:#f0dcff}
+.bar b{color:var(--gold2)}
+.link{background:none;border:0;color:var(--gold2);text-decoration:underline;font-size:14px;cursor:pointer;padding:4px}
+.r{background:#fff6ea;color:var(--pur);border-radius:18px;padding:16px;margin-bottom:14px;border:3px solid var(--gold);box-shadow:0 8px 20px #1a083366}
+.top{display:flex;gap:10px;align-items:center}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--pur);color:var(--cream);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+input.nm{flex:1;min-width:0;padding:13px 14px;border-radius:12px;border:2px solid var(--gold);font:inherit;font-size:17px;color:var(--pur);background:#fff}
+input.nm:focus,textarea:focus,input.ad:focus{outline:0;border-color:var(--pur2)}
+.x{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:#f1dcd0;color:#8a3a1a;font-size:16px;cursor:pointer}
+.mid{display:flex;align-items:center;gap:12px;margin:14px 0;flex-wrap:wrap}
+.lbl{font-weight:700;font-size:14px}
+.st{display:flex;align-items:center;gap:0;border:2px solid var(--gold);border-radius:999px;overflow:hidden;background:#fff}
+.st button{width:44px;height:42px;border:0;background:#f6e6c9;color:var(--pur);font-size:22px;font-weight:700;cursor:pointer}
+.st b{min-width:46px;text-align:center;font-size:20px}
+.cap2{font-size:14px;color:var(--pur2)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.b{border:0;border-radius:12px;padding:14px 8px;font-size:15px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#a8741a,#f6d77a,#d9a441);color:#3a1360}
+.b.w{background:var(--green);color:#fff}
+.b.off{opacity:.45}
+.add{width:100%;padding:16px;border-radius:16px;border:2px dashed var(--gold2);background:transparent;color:var(--gold2);font-size:17px;font-weight:700;cursor:pointer;margin-bottom:14px}
+.box{background:#ffffff14;border:1px solid #ffffff2a;border-radius:16px;padding:14px;margin-bottom:14px}
+textarea{width:100%;min-height:120px;padding:12px;border-radius:12px;border:2px solid var(--gold);font:inherit;font-size:16px;color:var(--pur);background:#fff;resize:vertical}
+input.ad{width:100%;padding:12px;border-radius:12px;border:2px solid var(--gold);font:inherit;font-size:15px;color:var(--pur);background:#fff;margin-top:6px}
+.hint{font-size:13px;color:#e2c4fa;margin:6px 0 10px}
+.sec{display:flex;gap:10px;flex-wrap:wrap}
+.sec button{flex:1;min-width:150px;padding:13px;border-radius:12px;border:1px solid #ffffff44;background:#ffffff1a;color:var(--cream);font-size:15px;cursor:pointer}
+.sec .dg{color:#ffb4a0}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--gold2);color:#3a1360;padding:12px 22px;border-radius:999px;font-weight:700;transition:.3s;pointer-events:none;z-index:9}
+#toast.on{opacity:1;transform:translateX(-50%)}
 </style>
 </head>
 <body>
 <div class="w">
-  <h1>Generador de invitaciones</h1>
-  <p class="s">Creá el link personal de cada invitado: lleva su nombre y la cantidad de personas.</p>
+  <h1>💌 Invitaciones de Juli</h1>
+  <p class="s">Escribí el nombre de cada invitado, elegí cuántas personas incluye y mandale su link. <b>Se crea solo.</b></p>
 
-  <div class="card">
-    <label for="base">1) Dirección de la invitación (se guarda en este navegador)</label>
-    <input id="base" placeholder="https://tu-sitio.vercel.app">
-    <p class="hint">Es la dirección donde publicaste la invitación, sin nada al final.</p>
+  <div class="bar">
+    <span><b id="cI">0</b> invitados · <b id="cP">0</b> personas</span>
+    <span>Dirección: <span id="baseTxt"></span> <button class="link" id="chg" type="button">cambiar</button></span>
+  </div>
+  <div class="box" id="baseBox" hidden>
+    <label for="base" style="font-size:14px">Dirección donde está publicada la invitación</label>
+    <input class="ad" id="base" type="url" placeholder="https://misxvjuli.vercel.app">
+    <div style="display:flex;gap:10px;margin-top:10px"><button class="b" id="saveBase" type="button" style="flex:1">Guardar</button><button class="b" id="resetBase" type="button" style="flex:1;background:#ffffff22;color:var(--cream)">Volver a la original</button></div>
   </div>
 
-  <div class="card">
-    <label for="uno">2) Un invitado</label>
-    <div class="row"><input id="uno" placeholder="Ej: Familia Pérez  /  Juan y María  /  Lucía"><input id="cant" type="number" min="1" max="99" value="1" aria-label="Cantidad de personas"></div>
-    <p class="hint">El segundo campo es la cantidad de personas incluidas.</p>
-    <div style="margin-top:12px"><button id="b1" type="button">Crear link</button></div>
-  </div>
+  <div id="list"></div>
 
-  <div class="card">
-    <label for="lista">… o varios a la vez (uno por línea: nombre, cantidad)</label>
+  <button class="add" id="add" type="button">＋ Agregar invitado</button>
+
+  <div class="box" id="pasteBox" hidden>
+    <b>Pegar una lista</b>
+    <p class="hint">Un invitado por línea: nombre, coma, cantidad. Si no ponés cantidad, se toma 1.</p>
     <textarea id="lista" placeholder="Familia Pérez, 4&#10;Juan y María, 2&#10;Lucía, 1"></textarea>
-    <div style="margin-top:12px"><button id="bn" type="button">Crear links</button></div>
+    <button class="b" id="addList" type="button" style="width:100%;margin-top:10px">Agregar estos invitados</button>
   </div>
 
-  <div class="card" id="res" hidden>
-    <label>Links creados</label>
-    <div class="out" id="out"></div>
-    <div style="margin-top:14px"><button class="p" id="all" type="button">Copiar todos (nombre + link)</button></div>
+  <div class="sec">
+    <button id="paste" type="button">📋 Pegar una lista</button>
+    <button id="all" type="button">🔗 Copiar todos los links</button>
+    <button id="clear" class="dg" type="button">🗑 Borrar todo</button>
   </div>
 </div>
 <div id="toast"></div>
 <script>
 (function(){
+  var DEFAULT_BASE='https://misxvjuli.vercel.app';
   var $=function(s){return document.querySelector(s)};
-  var base=$('#base'),items=[];
-  try{base.value=localStorage.getItem('juli_base')||''}catch(e){}
-  base.addEventListener('input',function(){try{localStorage.setItem('juli_base',base.value.trim())}catch(e){};render()});
-  function enc(name,n){var t=name+'|'+n;return btoa(unescape(encodeURIComponent(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-  function link(it){var b=base.value.trim().replace(/\/+$/,'');if(!b)return '';return b+'/?i='+enc(it.name,it.n)}
-  function toast(t){var e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(function(){e.style.display='none'},1800)}
-  function copy(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast('Copiado')},function(){prompt('Copiá el link:',t)})}else prompt('Copiá el link:',t)}
-  function add(name,n){name=name.trim();n=Math.min(99,Math.max(1,parseInt(n,10)||1));if(name)items.push({name:name,n:n})}
+  var items=[],base=DEFAULT_BASE;
+  try{items=JSON.parse(localStorage.getItem('juli_inv')||'[]');base=localStorage.getItem('juli_base3')||DEFAULT_BASE}catch(e){}
+  if(!items.length)items=[{name:'',n:1}];
+  function save(){try{localStorage.setItem('juli_inv',JSON.stringify(items))}catch(e){}}
+  function enc(name,n){return btoa(unescape(encodeURIComponent(name+'|'+n))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+  function link(it){var nm=it.name.trim();return nm?base.replace(/\/+$/,'')+'/?i='+enc(nm,it.n):''}
+  function pers(n){return n===1?'1 persona':n+' personas'}
+  function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},1800)}
+  function copy(t,msg){
+    function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg||'¡Link copiado!')}catch(e){prompt('Copiá el link:',t)}a.remove()}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast(msg||'¡Link copiado!')},fb)}else fb()}
+  function stats(){var p=0,c=0;items.forEach(function(i){if(i.name.trim()){c++;p+=i.n}});$('#cI').textContent=c;$('#cP').textContent=p;$('#baseTxt').textContent=base.replace(/^https?:\/\//,'')}
   function render(){
-    var out=$('#out');out.innerHTML='';$('#res').hidden=!items.length;
+    var L=$('#list');L.innerHTML='';
     items.forEach(function(it,i){
-      var u=link(it),d=document.createElement('div');d.className='it';
-      d.innerHTML='<b></b><small></small><input readonly><div class="btns"><button type="button" data-a="c">Copiar link</button><button class="p" type="button" data-a="w">Enviar por WhatsApp</button><button class="p" type="button" data-a="x">Quitar</button></div>';
-      d.querySelector('b').textContent=it.name;
-      d.querySelector('small').textContent='Válida para '+(it.n===1?'1 persona':it.n+' personas');
-      d.querySelector('input').value=u||'(completá la dirección del paso 1)';
+      var d=document.createElement('div');d.className='r';
+      d.innerHTML='<div class="top"><span class="num"></span><input class="nm" placeholder="Nombre (Ej: Familia Pérez, Juan y María, Lucía)" autocomplete="off"><button class="x" data-a="x" title="Quitar" type="button">✕</button></div>'+
+      '<div class="mid"><span class="lbl">Personas</span><div class="st"><button data-a="m" type="button" aria-label="Menos">−</button><b></b><button data-a="p" type="button" aria-label="Más">+</button></div><span class="cap2"></span></div>'+
+      '<div class="acts"><button class="b" data-a="c" type="button">Copiar link</button><button class="b w" data-a="w" type="button">Enviar por WhatsApp</button></div>';
+      d.querySelector('.num').textContent=i+1;
+      var inp=d.querySelector('.nm');inp.value=it.name;
+      function upd(){d.querySelector('.st b').textContent=it.n;d.querySelector('.cap2').textContent='Válida para '+pers(it.n);
+        var ok=!!it.name.trim();d.querySelectorAll('.acts .b').forEach(function(b){b.classList.toggle('off',!ok)});stats();save()}
+      inp.addEventListener('input',function(){it.name=inp.value;upd()});
       d.addEventListener('click',function(e){var a=e.target.getAttribute&&e.target.getAttribute('data-a');if(!a)return;
-        if(a==='x'){items.splice(i,1);render();return}
-        if(!u){toast('Completá primero la dirección del paso 1');return}
+        if(a==='x'){items.splice(i,1);if(!items.length)items.push({name:'',n:1});save();render();return}
+        if(a==='m'){it.n=Math.max(1,it.n-1);upd();return}
+        if(a==='p'){it.n=Math.min(99,it.n+1);upd();return}
+        var u=link(it);if(!u){inp.focus();toast('Escribí primero el nombre');return}
         if(a==='c')copy(u);
-        if(a==='w')window.open('https://wa.me/?text='+encodeURIComponent('¡Hola '+it.name+'! Te invito a mis 15 años. Acá está tu invitación: '+u),'_blank','noopener')});
-      out.appendChild(d)})
-  }
-  $('#b1').addEventListener('click',function(){add($('#uno').value,$('#cant').value);$('#uno').value='';$('#cant').value=1;render()});
-  $('#bn').addEventListener('click',function(){$('#lista').value.split('\n').forEach(function(l){var k=l.lastIndexOf(',');if(k<0){add(l,1)}else add(l.slice(0,k),l.slice(k+1))});$('#lista').value='';render()});
-  $('#all').addEventListener('click',function(){var t=items.map(function(it){return it.name+' ('+(it.n===1?'1 persona':it.n+' personas')+'): '+link(it)}).join('\n');copy(t)});
+        if(a==='w')window.open('https://wa.me/?text='+encodeURIComponent('¡Hola! Te invito a mis 15 años 🎉 Acá está tu invitación personal: '+u),'_blank','noopener')});
+      L.appendChild(d);upd()});
+    stats()}
+  $('#add').addEventListener('click',function(){items.push({name:'',n:1});save();render();var r=document.querySelectorAll('.r .nm');r[r.length-1].focus()});
+  $('#paste').addEventListener('click',function(){var b=$('#pasteBox');b.hidden=!b.hidden;if(!b.hidden)$('#lista').focus()});
+  $('#addList').addEventListener('click',function(){
+    var add=[];$('#lista').value.split('\n').forEach(function(l){l=l.trim();if(!l)return;var k=l.lastIndexOf(','),nm=l,n=1;
+      if(k>=0){var m=parseInt(l.slice(k+1),10);if(m>0){nm=l.slice(0,k);n=m}}add.push({name:nm.trim(),n:Math.min(99,n)})});
+    if(!add.length){toast('Pegá al menos un invitado');return}
+    if(items.length===1&&!items[0].name.trim())items=[];
+    items=items.concat(add);$('#lista').value='';$('#pasteBox').hidden=true;save();render();toast(add.length+' invitados agregados')});
+  $('#all').addEventListener('click',function(){var t=items.filter(function(i){return i.name.trim()}).map(function(i){return i.name.trim()+' ('+pers(i.n)+'): '+link(i)}).join('\n');
+    if(!t){toast('Todavía no hay invitados');return}copy(t,'¡Todos los links copiados!')});
+  $('#clear').addEventListener('click',function(){if(confirm('¿Borrar todos los invitados de esta lista?')){items=[{name:'',n:1}];save();render()}});
+  $('#chg').addEventListener('click',function(){var b=$('#baseBox');b.hidden=!b.hidden;$('#base').value=base});
+  $('#saveBase').addEventListener('click',function(){var v=$('#base').value.trim().replace(/\/+$/,'');if(!/^https?:\/\/.+/.test(v)){toast('Escribí la dirección completa, con https://');return}
+    base=v;try{localStorage.setItem('juli_base3',v)}catch(e){}$('#baseBox').hidden=true;render();toast('Dirección guardada')});
+  $('#resetBase').addEventListener('click',function(){base=DEFAULT_BASE;try{localStorage.removeItem('juli_base3')}catch(e){}$('#base').value=base;$('#baseBox').hidden=true;render();toast('Dirección original restaurada')});
+  render();
 })();
 </script>
 </body>
